@@ -9,7 +9,12 @@ import static java.math.RoundingMode.UP;
 public class Hospital {
 
     public static float[] generatePatientsTemperatures(int patientsCount) {
-        return new float[0];
+        float[] temps = new float[patientsCount];
+
+        for (int i = 0; i < patientsCount; i++) {
+            temps[i] = 32 + (float) Math.random() * 8;
+        }
+        return temps;
     }
 
     public static String getReport(float[] temperatureData) {
@@ -19,11 +24,28 @@ public class Hospital {
             Округлите среднюю температуру с помощью Math.round до 2 знаков после запятой,
             а температуры каждого пациента до 1 знака после запятой
         */
-        String report =
-                "Температуры пациентов: " + 1 +
-                        "\nСредняя температура: " + 0 +
-                        "\nКоличество здоровых: " + 0;
 
-        return report;
+        StringBuilder tempsList =  new StringBuilder();
+        float sum = 0;
+        int healthyCount = 0;
+
+        for (int i = 0; i < temperatureData.length; i++) {
+            float t = temperatureData[i];
+            float roundedTemp = Math.round(t * 10)/ 10f;
+
+
+            tempsList.append(roundedTemp).append(" ");
+            sum += roundedTemp;
+
+            if (roundedTemp >= 36.2 && roundedTemp <= 36.9) {
+                healthyCount++;
+            }
+        }
+
+        float avg = sum / temperatureData.length;
+        float roundedAvg = Math.round(avg * 100)/ 100f;
+
+        return "Температуры пациентов: " + tempsList + "\nСредняя температура: " +
+                roundedAvg + "\nКоличество здоровых: " + healthyCount;
     }
 }

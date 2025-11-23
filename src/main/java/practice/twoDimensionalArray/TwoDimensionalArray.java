@@ -11,6 +11,19 @@ public class TwoDimensionalArray {
         // [X,  , X]
         // [ , X,  ]
         // [X,  , X]
-        return new char[0][0];
+
+        char[][] array = new char[size][size];
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if  (i == j || i + j == size - 1) {
+                    array[i][j] = (SYMBOL);
+
+                }  else {
+                    array[i][j] = ' ';
+                }
+            }
+        }
+
+        return array;
     }
 }
